@@ -92,7 +92,7 @@ pub fn build_context_menu(drawing_area: &DrawingArea, state: Rc<RefCell<AppState
     opacity_box.set_margin_end(4);
     let opacity_label = gtk::Label::new(Some("Opacity:"));
     let opacity_scale = gtk::Scale::with_range(Orientation::Horizontal, 0.0, 100.0, 1.0);
-    opacity_scale.set_value(100.0);
+    opacity_scale.set_value(state.borrow().config.opacity * 100.0);
     opacity_scale.set_draw_value(true);
     opacity_scale.set_hexpand(true);
     opacity_box.append(&opacity_label);
@@ -244,10 +244,13 @@ pub fn build_context_menu(drawing_area: &DrawingArea, state: Rc<RefCell<AppState
     opacity_scale.connect_value_changed(glib::clone!(
         #[weak]
         drawing_area,
+        #[strong]
+        state,
         move |scale| {
             if let Some(window) = drawing_area.root().and_downcast::<ApplicationWindow>() {
                 window.set_opacity(scale.value() / 100.0);
             }
+            state.borrow_mut().config.opacity = scale.value() / 100.0;
         }
     ));
 

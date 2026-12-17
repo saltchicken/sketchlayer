@@ -47,6 +47,7 @@ pub fn build_ui(app: &Application, load_path: Option<PathBuf>) {
         .build();
 
     window.set_cursor_from_name(Some("none"));
+    window.set_opacity(state.borrow().config.opacity);
     window.init_layer_shell();
 
     // Check config for a targeted monitor, otherwise default to focused monitor
